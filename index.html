@@ -1,10 +1,107 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PNG Marketplace</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+}
+header {
+  background: #b00000;
+  color: white;
+  text-align: center;
+  padding: 25px 10px;
+}
+header h1 { margin: 0; }
+nav {
+  background: #222;
+  padding: 15px;
+  text-align: center;
+}
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 12px;
+}
+.hero {
+  text-align: center;
+  padding: 45px 15px;
+  background: white;
+}
+.hero h2 { color: #b00000; }
+.button {
+  display: inline-block;
+  background: #b00000;
+  color: white;
+  padding: 12px 22px;
+  margin: 8px;
+  text-decoration: none;
+  border-radius: 6px;
+}
+.categories {
+  padding: 20px;
+  text-align: center;
+}
+.category {
+  background: white;
+  padding: 18px;
+  margin: 10px auto;
+  max-width: 400px;
+  border-radius: 8px;
+}
+footer {
+  background: #222;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+</style>
 </head>
 <body>
-<h1>🇵🇬 Welcome to PNG Marketplace!</h1>
-<p>Buy and sell across Papua New Guinea.</p>
+
+<header>
+<h1>🇵🇬 PNG MARKETPLACE</h1>
+<p>Buy and Sell Across Papua New Guinea</p>
+</header>
+
+<nav>
+<a href="#">Home</a>
+<a href="#categories">Categories</a>
+<a href="#sell">Sell</a>
+</nav>
+
+<section class="hero">
+<h2>Welcome to PNG Marketplace!</h2>
+<p>Your online marketplace. Buy, sell and connect with people across PNG.</p>
+<a class="button" href="#categories">Browse Products</a>
+<a class="button" href="#sell">Start Selling</a>
+</section>
+
+<section class="categories" id="categories">
+<h2>Explore Categories</h2>
+<div class="category">📱 Phones & Electronics</div>
+<div class="category">🚗 Cars & Vehicles</div>
+<div class="category">👕 Clothes & Fashion</div>
+<div class="category">🏠 Home & Property</div>
+<div class="category">🥬 Food & Agriculture</div>
+<div class="category">📦 Other Products</div>
+</section>
+
+<section class="hero" id="sell">
+<h2>Want to Sell Something?</h2>
+<p>Join PNG Marketplace and connect with buyers.</p>
+<p>More selling features coming soon!</p>
+</section>
+
+<footer>
+<p>© 2026 PNG Marketplace 🇵🇬</p>
+<p>Connecting Papua New Guinea</p>
+</footer>
+
 </body>
 </html>
