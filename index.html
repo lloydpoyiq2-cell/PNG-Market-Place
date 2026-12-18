@@ -265,5 +265,39 @@ form.addEventListener("submit", function(event) {
 displayProducts();
 </script>
 
+<style>
+#productSearch {
+  display: block;
+  width: calc(100% - 40px);
+  margin: 20px auto;
+  padding: 15px;
+  border: 2px solid #b00000;
+  border-radius: 10px;
+  font-size: 17px;
+  box-sizing: border-box;
+}
+</style>
+
+<input
+  type="search"
+  id="productSearch"
+  placeholder="🔍 Search phones, cars, clothes..."
+  aria-label="Search products"
+>
+
+<script>
+document.getElementById("productSearch")
+.addEventListener("input", function() {
+  const search = this.value.toLowerCase();
+
+  document.querySelectorAll(".product-card").forEach(card => {
+    card.style.display =
+      card.textContent.toLowerCase().includes(search)
+      ? "block"
+      : "none";
+  });
+});
+</script>
+
 </body>
 </html>
