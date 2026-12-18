@@ -103,5 +103,167 @@ footer {
 <p>Connecting Papua New Guinea</p>
 </footer>
 
+<style>
+.seller-box {
+  background: #fff;
+  padding: 25px;
+  margin: 20px;
+  border-radius: 12px;
+}
+.seller-box input,
+.seller-box select,
+.seller-box textarea {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0 15px;
+  border: 1px solid #ccc;
+  border-radius: 7px;
+  box-sizing: border-box;
+  font-size: 16px;
+}
+.seller-box button {
+  width: 100%;
+  padding: 15px;
+  background: #16833b;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 17px;
+}
+.product-card {
+  background: white;
+  padding: 15px;
+  margin: 15px 20px;
+  border-radius: 10px;
+}
+.product-card img {
+  width: 100%;
+  max-height: 220px;
+  object-fit: contain;
+}
+</style>
+
+<section class="seller-box" id="seller-form">
+  <h2>🇵🇬 Sell Your Products</h2>
+  <p>Reach buyers across Papua New Guinea!</p>
+
+  <form id="productForm">
+    <label>Product Name</label>
+    <input id="productName" required placeholder="e.g. Samsung Phone">
+
+    <label>Price (Kina)</label>
+    <input id="productPrice" type="number" min="0.01" step="0.01" required placeholder="e.g. 500">
+
+    <label>Category</label>
+    <select id="productCategory" required>
+      <option value="">Choose category</option>
+      <option>Phones & Electronics</option>
+      <option>Cars & Vehicles</option>
+      <option>Clothes & Fashion</option>
+      <option>Home & Property</option>
+      <option>Food & Agriculture</option>
+      <option>Other Products</option>
+    </select>
+
+    <label>Location</label>
+    <input id="productLocation" required placeholder="e.g. Madang">
+
+    <label>Contact Number</label>
+    <input id="productPhone" type="tel" required placeholder="Your phone number">
+
+    <label>Product Description</label>
+    <textarea id="productDescription" required placeholder="Describe your product"></textarea>
+
+    <label>Product Photo (max 1 MB)</label>
+    <input id="productImage" type="file" accept="image/*" required>
+
+    <button type="submit">Post Product</button>
+  </form>
+</section>
+
+<section id="productListings">
+  <h2 style="text-align:center">Available Products</h2>
+</section>
+
+<script>
+const form = document.getElementById("productForm");
+const listings = document.getElementById("productListings");
+
+let products = JSON.parse(
+  localStorage.getItem("pngProducts") || "[]"
+);
+
+function displayProducts() {
+  listings.innerHTML = "<h2 style='text-align:center'>Available Products</h2>";
+
+  products.forEach(product => {
+    const card = document.createElement("div");
+    card.className = "product-card";
+
+    const image = document.createElement("img");
+    image.src = product.image;
+    image.alt = product.name;
+
+    const title = document.createElement("h3");
+    title.textContent = product.name;
+
+    const details = document.createElement("p");
+    details.textContent =
+      "K " + product.price + " | " + product.category +
+      " | " + product.location;
+
+    const description = document.createElement("p");
+    description.textContent = product.description;
+
+    const contact = document.createElement("p");
+    contact.textContent = "Contact seller: " + product.phone;
+
+    card.append(image, title, details, description, contact);
+    listings.appendChild(card);
+  });
+}
+
+form.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const file = document.getElementById("productImage").files[0];
+
+  if (!file || file.size > 1024 * 1024) {
+    alert("Please choose an image smaller than 1 MB.");
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function() {
+    const product = {
+      name: document.getElementById("productName").value,
+      price: document.getElementById("productPrice").value,
+      category: document.getElementById("productCategory").value,
+      location: document.getElementById("productLocation").value,
+      phone: document.getElementById("productPhone").value,
+      description: document.getElementById("productDescription").value,
+      image: reader.result
+    };
+
+    products.unshift(product);
+
+    try {
+      localStorage.setItem("pngProducts", JSON.stringify(products));
+      displayProducts();
+      form.reset();
+      alert("Product added successfully!");
+    } catch (error) {
+      products.shift();
+      alert("Storage is full. Try a smaller photo.");
+    }
+  };
+
+  reader.readAsDataURL(file);
+});
+
+displayProducts();
+</script>
+
 </body>
 </html>
